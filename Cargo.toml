@@ -1,0 +1,42 @@
+[package]
+name = "livephoto-to-photo"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+authors = ["Sherotree <wytreeshero@163.com>"]
+license = "MIT"
+description = "Extract a still JPEG from Apple Live Photos (HEIC, MOV/MP4, LIVP)"
+repository = "https://github.com/sherotree/livephoto-to-photo-rs"
+homepage = "https://github.com/sherotree/livephoto-to-photo-rs"
+documentation = "https://docs.rs/livephoto-to-photo"
+readme = "README.md"
+keywords = ["livephoto", "heic", "jpeg", "photo", "extraction"]
+categories = ["multimedia::images", "multimedia::video"]
+exclude = [".git*", "target/"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lib]
+name = "livephoto_to_photo"
+path = "src/lib.rs"
+
+[[bin]]
+name = "livephoto-to-photo"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[dependencies]
+image = "0.24"
+thiserror = "1.0"
+zip = { version = "=0.6.6", default-features = false, features = ["deflate"] }
+libheif-rs = { version = "0.19", optional = true }
+
+[features]
+default = ["heic"]
+heic = ["dep:libheif-rs"]
+cli = []
+
+[dev-dependencies]
+
